@@ -20,7 +20,7 @@ export const databaseFKTP = new Sequelize(process.env.DB_DATABASE_FKTP, process.
         connectTimeout: 60000
     },
     timezone: '+07:00', //for writing to database
-    logging: console.log,
+    logging: false,
     pool: {
         max: 100,
         min: 0,
@@ -48,7 +48,7 @@ export const databaseFKRTL = new Sequelize(process.env.DB_DATABASE_FKRTL, proces
     },
     operatorsAliases: false,
     timezone: '+07:00', //for writing to database
-    logging: console.log,
+    logging: false,
     pool: {
         max: 100,
         min: 0,
