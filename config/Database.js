@@ -46,7 +46,6 @@ export const databaseFKRTL = new Sequelize(process.env.DB_DATABASE_FKRTL, proces
         },
         connectTimeout: 60000
     },
-    operatorsAliases: false,
     timezone: '+07:00', //for writing to database
     logging: false,
     pool: {

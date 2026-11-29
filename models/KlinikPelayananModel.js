@@ -56,7 +56,7 @@ export const get = (req, callback) => {
         })
         .then(
             (resCount) => {
-                if (res[0].pelayanan_klinik != null) {
+                if (res.length && res[0].pelayanan_klinik != null) {
                     const newResults = res[0]["pelayanan_klinik"].split(";").map((element) => {
                         const objLit = {
                             "nama": element
@@ -70,7 +70,7 @@ export const get = (req, callback) => {
                         data: newResults
                     }
                     callback(null, data)
-                } else if (res[0].pelayanan_klinik == null) {
+                } else {
                     const data = {
                         totalRowCount: resCount[0].total_row_count,
                         page: page,
@@ -79,12 +79,10 @@ export const get = (req, callback) => {
                     }
                     callback(null, data)
                 }
-            },(error) => {
-                throw error
             }
         )
         .catch((error) => {
-            throw error
+            callback(error, null)
         })
     })
     .catch((error) => {
