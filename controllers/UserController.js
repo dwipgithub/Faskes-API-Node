@@ -1,5 +1,5 @@
 import { get } from '../models/UserModel.js'
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcryptjs'
 import jsonWebToken from 'jsonwebtoken'
 import dateFormat from 'dateformat'
 import Joi from 'joi'
