@@ -583,7 +583,8 @@ export const getRumahSakitAkreditasi = (req, callback) => {
         sqlFilterValue.push('%' + namaFaskes + '%');
     }
 
-    const sqlHospitalFilter = `WHERE ${filter.join(' AND ')}`;
+    // tanpa filter -> jangan tulis "WHERE" kosong (menyebabkan ER_PARSE_ERROR)
+    const sqlHospitalFilter = filter.length ? `WHERE ${filter.join(' AND ')}` : '';
     const sqlHospitals = `
         SELECT
             f.Propinsi AS kode_rs,
